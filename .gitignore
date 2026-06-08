@@ -1,0 +1,5 @@
+# Claude Code / 工具產生的本機資料夾,不需上傳
+.claude/
+.agents/
+.playwright/
+.playwright-cli/

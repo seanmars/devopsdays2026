@@ -5,62 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DevOpsDays Taipei 2026 - 我的追星議程表</title>
 <style>
+  /* ---------- Tech / Cyber 調色盤 ---------- */
   :root {
-    --bg: #fff7f0;
-    --ink: #2d2a4a;
-    --pink: #ff6b9d;
-    --purple: #845ef7;
-    --yellow: #ffd43b;
-    --mint: #38d9a9;
-    --sky: #4dabf7;
-    --card: #ffffff;
-    --shadow: rgba(132, 94, 247, 0.18);
+    --bg: #0a0e16;
+    --bg-2: #0f141f;
+    --panel: #121925;
+    --panel-hi: #18212f;
+    --line: #1f2a3c;
+    --line-2: #2c3a52;
+    --fg: #d7e1ee;
+    --muted: #6b7a93;
+    --cyan: #36e0f0;
+    --teal: #2dd4bf;
+    --violet: #9d7bff;
+    --pink: #f25fb0;
+    --green: #4ade80;
+    --amber: #f4b740;
+    --glow: rgba(54, 224, 240, 0.28);
+    --grid: rgba(31, 42, 60, 0.45);
+    --card-shadow: rgba(0, 0, 0, 0.4);
+    --bar-bg: rgba(10, 14, 22, 0.82);
+    --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --sans: "Inter", "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+
+  /* ---------- Light mode 覆寫 (套在 <html data-theme="light">) ---------- */
+  :root[data-theme="light"] {
+    --bg: #eef1f7;
+    --bg-2: #e4e9f2;
+    --panel: #ffffff;
+    --panel-hi: #f5f8fd;
+    --line: #d6dde9;
+    --line-2: #c0cad9;
+    --fg: #1b2433;
+    --muted: #5b6b85;
+    --cyan: #0b8ea3;
+    --teal: #0d9488;
+    --violet: #6d44d9;
+    --pink: #c23a8f;
+    --green: #15924f;
+    --amber: #a9750a;
+    --glow: rgba(11, 142, 163, 0.22);
+    --grid: rgba(120, 135, 160, 0.16);
+    --card-shadow: rgba(30, 45, 70, 0.12);
+    --bar-bg: rgba(238, 241, 247, 0.85);
+  }
+
+  @property --flow-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-    background:
-      radial-gradient(circle at 12% 18%, #ffe3ec 0, transparent 38%),
-      radial-gradient(circle at 88% 8%, #e5dbff 0, transparent 40%),
-      radial-gradient(circle at 70% 90%, #d3f9ee 0, transparent 42%),
-      var(--bg);
-    color: var(--ink);
+    font-family: var(--sans);
+    color: var(--fg);
     min-height: 100vh;
     padding-bottom: 60px;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(54, 224, 240, 0.07) 0, transparent 45%),
+      radial-gradient(circle at 85% 5%, rgba(157, 123, 255, 0.07) 0, transparent 45%),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 46px 46px, 46px 46px;
   }
 
   /* ---------- Header ---------- */
   header {
     text-align: center;
-    padding: 34px 16px 18px;
+    padding: 38px 16px 20px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.85;
   }
   header h1 {
-    font-size: clamp(1.6rem, 4vw, 2.6rem);
-    letter-spacing: 1px;
+    font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+    letter-spacing: 0.5px;
+    font-weight: 800;
+    color: var(--fg);
   }
-  header h1 .wiggle { display: inline-block; animation: wiggle 1.8s ease-in-out infinite; }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-8deg); }
-    50% { transform: rotate(12deg); }
-  }
-  header p {
-    margin-top: 8px;
-    color: var(--purple);
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
+  header h1 .accent { color: var(--cyan); }
   .badge {
     display: inline-block;
-    margin-top: 10px;
-    background: var(--yellow);
-    color: #7a5c00;
-    padding: 4px 14px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.82rem;
-    box-shadow: 0 4px 0 #f0c000;
+    margin-top: 14px;
+    font-family: var(--mono);
+    background: rgba(54, 224, 240, 0.08);
+    color: var(--cyan);
+    border: 1px solid rgba(54, 224, 240, 0.3);
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    letter-spacing: 0.5px;
   }
 
   /* ---------- Sticky control bar ---------- */
@@ -68,211 +113,273 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(255, 247, 240, 0.92);
-    backdrop-filter: blur(8px);
-    padding: 14px 16px;
-    border-bottom: 2px dashed #ffc2d6;
+    background: var(--bar-bg);
+    backdrop-filter: blur(12px);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
     justify-content: center;
     align-items: center;
   }
   .pill {
-    border: none;
+    border: 1px solid var(--line-2);
     cursor: pointer;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--ink);
-    box-shadow: 0 3px 0 var(--shadow);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--muted);
+    transition: color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
   }
-  .pill:hover { transform: translateY(-2px); }
-  .pill:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--shadow); }
+  .pill:hover { color: var(--fg); border-color: var(--cyan); }
   .pill.active {
-    background: var(--purple);
-    color: #fff;
-    box-shadow: 0 3px 0 #5f3dc4;
+    background: rgba(54, 224, 240, 0.12);
+    color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px var(--glow);
   }
   .pill.star-filter.active {
-    background: var(--pink);
-    box-shadow: 0 3px 0 #d6336c;
+    background: rgba(242, 95, 176, 0.12);
+    color: var(--pink);
+    border-color: var(--pink);
+    box-shadow: 0 0 14px rgba(242, 95, 176, 0.35);
   }
   .search {
-    border: 2px solid #ffc2d6;
-    border-radius: 999px;
-    padding: 9px 16px;
-    font-family: inherit;
-    font-size: 0.9rem;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
     outline: none;
-    min-width: 180px;
-    background: #fff;
+    min-width: 220px;
+    background: var(--bg-2);
+    color: var(--fg);
   }
-  .search:focus { border-color: var(--purple); }
+  .search::placeholder { color: var(--muted); }
+  .search:focus { border-color: var(--cyan); box-shadow: 0 0 12px var(--glow); }
   .counter {
-    font-weight: 700;
-    font-size: 0.85rem;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.8rem;
     color: var(--pink);
-    background: #fff;
-    padding: 7px 14px;
-    border-radius: 999px;
-    box-shadow: 0 3px 0 var(--shadow);
+    background: var(--panel);
+    border: 1px solid rgba(242, 95, 176, 0.35);
+    padding: 7px 13px;
+    border-radius: 4px;
   }
 
   /* ---------- Day block ---------- */
-  main { max-width: 940px; margin: 0 auto; padding: 18px 16px 0; }
-  .day-block { margin-bottom: 30px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 0; }
+  .day-block { margin-bottom: 36px; }
   .day-title {
-    font-size: 1.3rem;
-    font-weight: 800;
-    margin: 18px 4px 12px;
-    color: var(--purple);
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 20px 2px 14px;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .day-title::before {
+    content: "";
+    width: 9px; height: 9px;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    border-radius: 2px;
+  }
+
+  /* ---------- Time slot (一個時間帶 = 一橫排) ---------- */
+  .slot { margin-bottom: 22px; }
+  .slot-time {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin: 0 2px 9px;
+    letter-spacing: 0.5px;
     display: flex;
     align-items: center;
     gap: 10px;
   }
-  .day-title::before { content: "📅"; }
-
-  .slot-time {
-    font-size: 0.8rem;
-    font-weight: 800;
-    color: #adb5bd;
-    margin: 16px 4px 6px;
-    letter-spacing: 0.5px;
+  .slot-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    flex-shrink: 0;
+  }
+  .slot-count {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--amber);
+    border: 1px solid rgba(244, 183, 64, 0.4);
+    background: rgba(244, 183, 64, 0.08);
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0;
+  }
+  .slot-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+    gap: 12px;
   }
 
   /* ---------- Card ---------- */
   .card {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 16px 16px 16px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 6px 18px var(--shadow);
-    border-left: 7px solid var(--sky);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 15px;
     display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
     position: relative;
-    overflow: hidden;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px var(--shadow); }
-  .card.starred {
-    border-left-color: var(--pink);
-    background: linear-gradient(135deg, #fff 70%, #fff0f6 100%);
-  }
-  .card.starred::after {
-    content: "✦ 我要參加";
-    position: absolute;
-    top: 10px;
-    right: -34px;
-    background: var(--pink);
-    color: #fff;
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 3px 38px;
-    transform: rotate(38deg);
-    box-shadow: 0 2px 6px rgba(214,51,108,0.4);
+  .card:hover {
+    border-color: var(--line-2);
+    background: var(--panel-hi);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--card-shadow);
   }
 
-  .card-body { flex: 1; min-width: 0; }
+  /* 選取狀態: 框框發亮 + 光流環繞框邊旋轉 */
+  .card.selected {
+    background: var(--panel-hi);
+    border-color: rgba(54, 224, 240, 0.35);
+    box-shadow: 0 0 22px rgba(54, 224, 240, 0.18);
+  }
+  .card.selected::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.6px;
+    background: conic-gradient(from var(--flow-angle),
+      transparent 0deg,
+      var(--cyan) 55deg,
+      var(--violet) 105deg,
+      transparent 165deg,
+      transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: flow 3s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes flow { to { --flow-angle: 360deg; } }
+
   .card-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 7px;
+    gap: 6px;
     align-items: center;
   }
   .tag {
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 7px;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
     white-space: nowrap;
+    border: 1px solid transparent;
+    letter-spacing: 0.3px;
   }
-  .tag.time { background: #e7f5ff; color: #1971c2; }
-  .tag.room { background: #fff3bf; color: #856404; }
-  .tag.type { background: #e6fcf5; color: #099268; }
-  .tag.type-keynote { background: #f3d9fa; color: #9c36b5; }
-  .tag.type-workshop { background: #ffe8cc; color: #d9480f; }
+  .tag.time { background: rgba(54, 224, 240, 0.12); color: var(--cyan); border-color: rgba(54, 224, 240, 0.3); }
+  .tag.room { background: rgba(244, 183, 64, 0.12); color: var(--amber); border-color: rgba(244, 183, 64, 0.3); }
+  .tag.type { background: rgba(74, 222, 128, 0.12); color: var(--green); border-color: rgba(74, 222, 128, 0.3); }
+  .tag.type-keynote { background: rgba(157, 123, 255, 0.14); color: var(--violet); border-color: rgba(157, 123, 255, 0.35); }
+  .tag.type-workshop { background: rgba(242, 95, 176, 0.12); color: var(--pink); border-color: rgba(242, 95, 176, 0.3); }
+
+  .card-flag {
+    display: none;
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+  }
+  .card.selected .card-flag { display: inline; }
 
   .card-title {
-    font-size: 1.05rem;
-    font-weight: 800;
-    line-height: 1.4;
-    margin-bottom: 5px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.45;
     word-break: break-word;
+    color: var(--fg);
   }
   .card-speakers {
-    font-size: 0.85rem;
-    color: #868e96;
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: auto;
   }
-  .card-speakers::before { content: "🎤 "; }
-
-  /* ---------- Star button ---------- */
-  .star-btn {
-    flex-shrink: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-    font-size: 1.9rem;
-    line-height: 1;
-    color: #dee2e6;
-    transition: transform 0.18s ease, color 0.18s ease;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .star-btn:hover { transform: scale(1.2) rotate(8deg); color: var(--yellow); }
-  .star-btn.on { color: var(--yellow); animation: pop 0.4s ease; }
-  @keyframes pop {
-    0% { transform: scale(0.6); }
-    50% { transform: scale(1.5) rotate(20deg); }
-    100% { transform: scale(1) rotate(0); }
-  }
+  .card-speakers::before { content: "> "; color: var(--teal); }
 
   .empty {
     text-align: center;
-    padding: 50px 20px;
-    color: #adb5bd;
-    font-weight: 700;
-    font-size: 1.05rem;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.95rem;
   }
-  .empty .big { font-size: 3rem; display: block; margin-bottom: 12px; }
+  .empty .big { font-size: 2.4rem; display: block; margin-bottom: 14px; color: var(--cyan); }
 
   footer {
     text-align: center;
     margin-top: 30px;
-    color: #ced4da;
-    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.3px;
   }
-  footer a { color: var(--purple); }
+  footer a { color: var(--cyan); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
+<script>
+  /* 在繪製前先套用儲存的主題,避免畫面閃爍 (FOUC) */
+  (function () {
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("devopsdays2026_theme") || "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
 </head>
 <body>
 
 <header>
-  <h1><span class="wiggle">⭐</span> 我的追星議程表 <span class="wiggle">⭐</span></h1>
-  <p id="event-name">DevOpsDays Taipei 2026</p>
-  <span class="badge">點亮星星 = 我想參加這場 ✨</span>
+  <div class="eyebrow">// SESSION PLANNER</div>
+  <h1 id="event-name">DevOpsDays Taipei <span class="accent">2026</span></h1>
+  <span class="badge">點擊卡片標記參加 · 同時段並排,每段擇一</span>
 </header>
 
 <div class="controls">
-  <button class="pill day-pill active" data-day="all">全部</button>
-  <button class="pill star-filter" id="star-only">⭐ 只看我的星星</button>
-  <input type="text" class="search" id="search" placeholder="🔍 搜尋標題 / 講者...">
-  <span class="counter" id="counter">已收藏 0 場</span>
+  <button class="pill day-pill active" data-day="all">ALL</button>
+  <button class="pill star-filter" id="star-only">◧ 只看已選</button>
+  <input type="text" class="search" id="search" placeholder="search 標題 / 講者 / 房間 ...">
+  <span class="counter" id="counter">0 selected</span>
+  <button class="pill" id="theme-toggle" title="切換亮 / 暗主題">☾ DARK</button>
 </div>
 
 <main id="app"></main>
 
 <footer>
-  資料來源:<a href="https://devopsdays.tw/2026/agenda" target="_blank">devopsdays.tw/2026/agenda</a><br>
-  星星已自動儲存在這台瀏覽器,重整不會消失 💾
+  DATA · <a href="https://devopsdays.tw/2026/agenda" target="_blank">devopsdays.tw/2026/agenda</a> · 選取狀態自動儲存於本機 localStorage
 </footer>
 
 <script>
@@ -361,22 +468,22 @@ const DATA = {
 };
 
 /* =========================================================
-   localStorage: 只存被加星的議程 ID 清單
+   localStorage: 只存被選取的議程 ID 清單
 ========================================================= */
-const STORE_KEY = "devopsdays2026_starred";
+const STORE_KEY = "devopsdays2026_selected";
 
-function loadStarred() {
+function loadSelected() {
   try {
     return new Set(JSON.parse(localStorage.getItem(STORE_KEY)) || []);
   } catch (e) {
     return new Set();
   }
 }
-function saveStarred(set) {
+function saveSelected(set) {
   localStorage.setItem(STORE_KEY, JSON.stringify([...set]));
 }
 
-const starred = loadStarred();
+const selected = loadSelected();
 
 // 為每場議程產生穩定唯一 ID (日期 + 時間 + 房間 + 標題)
 function sessionId(date, s) {
@@ -386,7 +493,7 @@ function sessionId(date, s) {
 /* =========================================================
    狀態與渲染
 ========================================================= */
-const state = { day: "all", starOnly: false, query: "" };
+const state = { day: "all", selectedOnly: false, query: "" };
 
 function typeClass(type) {
   if (type === "主題演講") return "type-keynote";
@@ -415,10 +522,9 @@ function render() {
   DATA.days.forEach(day => {
     if (state.day !== "all" && state.day !== day.date) return;
 
-    // 依時間分組,讓同時段的議程排在一起
     const visible = day.sessions.filter(s => {
       const id = sessionId(day.date, s);
-      if (state.starOnly && !starred.has(id)) return false;
+      if (state.selectedOnly && !selected.has(id)) return false;
       if (!matchesQuery(s)) return false;
       return true;
     });
@@ -429,38 +535,55 @@ function render() {
     block.className = "day-block";
     block.innerHTML = `<h2 class="day-title">${day.label}</h2>`;
 
-    let lastTime = null;
+    // 依「開始時間」分組: 同一開始時間視為同一時段,並排成一橫排
+    const startOf = t => t.split("-")[0].trim();      // "13:30 - 15:00" -> "13:30"
+    const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    const groups = new Map();
     visible.forEach(s => {
-      const id = sessionId(day.date, s);
-      const isOn = starred.has(id);
+      const key = startOf(s.time);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(s);
       shown++;
+    });
 
-      if (s.time !== lastTime) {
-        const slot = document.createElement("div");
-        slot.className = "slot-time";
-        slot.textContent = "⏰ " + s.time;
-        block.appendChild(slot);
-        lastTime = s.time;
-      }
+    // 時間帶由早到晚
+    [...groups.keys()].sort((a, b) => toMin(a) - toMin(b)).forEach(start => {
+      const list = groups.get(start);
 
-      const card = document.createElement("article");
-      card.className = "card" + (isOn ? " starred" : "");
-      card.innerHTML = `
-        <div class="card-body">
+      const slot = document.createElement("div");
+      slot.className = "slot";
+
+      const label = document.createElement("div");
+      label.className = "slot-time";
+      label.innerHTML = `<span class="slot-dot"></span>${escapeHtml(start)} 起`
+        + (list.length > 1 ? `<span class="slot-count">${list.length} 場並行 · 擇一</span>` : "");
+      slot.appendChild(label);
+
+      const row = document.createElement("div");
+      row.className = "slot-row";
+
+      list.forEach(s => {
+        const id = sessionId(day.date, s);
+        const isOn = selected.has(id);
+
+        const card = document.createElement("article");
+        card.className = "card" + (isOn ? " selected" : "");
+        card.innerHTML = `
           <div class="card-meta">
             <span class="tag time">${escapeHtml(s.time)}</span>
-            <span class="tag room">🚪 ${escapeHtml(s.room)}</span>
+            <span class="tag room">${escapeHtml(s.room)}</span>
             <span class="tag type ${typeClass(s.type)}">${escapeHtml(s.type)}</span>
+            <span class="card-flag">● ATTEND</span>
           </div>
           <div class="card-title">${escapeHtml(s.title)}</div>
           <div class="card-speakers">${escapeHtml(s.speakers.join("、"))}</div>
-        </div>
-        <button class="star-btn ${isOn ? "on" : ""}" title="${isOn ? "取消收藏" : "加入我的清單"}" aria-label="收藏">${isOn ? "★" : "☆"}</button>
-      `;
+        `;
+        card.addEventListener("click", () => toggleSelect(id, card));
+        row.appendChild(card);
+      });
 
-      const btn = card.querySelector(".star-btn");
-      btn.addEventListener("click", () => toggleStar(id));
-      block.appendChild(card);
+      slot.appendChild(row);
+      block.appendChild(slot);
     });
 
     app.appendChild(block);
@@ -468,26 +591,34 @@ function render() {
 
   if (shown === 0) {
     app.innerHTML = `<div class="empty">
-      <span class="big">${state.starOnly ? "🌟" : "🔍"}</span>
-      ${state.starOnly ? "你還沒收藏任何議程,快去點亮星星吧!" : "找不到符合的議程,換個關鍵字試試?"}
+      <span class="big">${state.selectedOnly ? "[ ]" : "?"}</span>
+      ${state.selectedOnly ? "尚未選取任何議程,點擊卡片即可加入清單" : "找不到符合的議程,換個關鍵字試試"}
     </div>`;
   }
 
   updateCounter();
 }
 
-function toggleStar(id) {
-  if (starred.has(id)) {
-    starred.delete(id);
+// 點整張卡片切換選取。未開篩選時只切換該卡 class,
+// 避免重繪整頁打斷其他卡片正在跑的光流動畫。
+function toggleSelect(id, card) {
+  if (selected.has(id)) {
+    selected.delete(id);
   } else {
-    starred.add(id);
+    selected.add(id);
   }
-  saveStarred(starred);
-  render();
+  saveSelected(selected);
+
+  if (state.selectedOnly) {
+    render();
+  } else {
+    card.classList.toggle("selected");
+    updateCounter();
+  }
 }
 
 function updateCounter() {
-  document.getElementById("counter").textContent = `已收藏 ${starred.size} 場`;
+  document.getElementById("counter").textContent = `${selected.size} selected`;
 }
 
 /* =========================================================
@@ -515,9 +646,9 @@ controls.querySelectorAll(".day-pill").forEach(btn => {
 
 const starFilterBtn = document.getElementById("star-only");
 starFilterBtn.addEventListener("click", () => {
-  state.starOnly = !state.starOnly;
-  starFilterBtn.classList.toggle("active", state.starOnly);
-  starFilterBtn.textContent = state.starOnly ? "📋 顯示全部" : "⭐ 只看我的星星";
+  state.selectedOnly = !state.selectedOnly;
+  starFilterBtn.classList.toggle("active", state.selectedOnly);
+  starFilterBtn.textContent = state.selectedOnly ? "▦ 顯示全部" : "◧ 只看已選";
   render();
 });
 
@@ -526,7 +657,24 @@ document.getElementById("search").addEventListener("input", e => {
   render();
 });
 
-document.getElementById("event-name").textContent = DATA.event;
+/* ---------- 主題切換 (light / dark),記憶於 localStorage ---------- */
+const THEME_KEY = "devopsdays2026_theme";
+const themeBtn = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  // 顯示「目前」模式
+  themeBtn.textContent = theme === "light" ? "☀ LIGHT" : "☾ DARK";
+}
+
+applyTheme(document.documentElement.dataset.theme || "dark");
+
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
 render();
 </script>
 </body>

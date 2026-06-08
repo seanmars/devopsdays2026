@@ -347,6 +347,36 @@
   }
   footer a { color: var(--cyan); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
+
+  /* ====================== RWD ====================== */
+  /* 平板 / 小筆電: 縮小卡片最小寬,讓並排欄數隨寬度自然減少 */
+  @media (max-width: 760px) {
+    main { padding: 18px 12px 0; }
+    .slot-row { grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 10px; }
+    header { padding: 30px 14px 18px; }
+  }
+
+  /* 手機: 控制列重排, 同時段卡片改直向堆疊 (仍歸在同一時間帶標頭下) */
+  @media (max-width: 560px) {
+    .controls { gap: 8px; padding: 11px 10px; }
+    .pill { padding: 7px 12px; font-size: 0.78rem; }
+    .search {
+      flex: 1 1 100%;
+      min-width: 0;        /* 解除預設 min-width:auto, 才能正常縮小不撐版 */
+    }
+    .slot-row { grid-template-columns: 1fr; }
+    .slot-time { font-size: 0.78rem; flex-wrap: wrap; }
+    .card { padding: 13px 13px; }
+    .card-title { font-size: 0.92rem; }
+    header h1 { font-size: 1.4rem; }
+    .badge { font-size: 0.7rem; }
+  }
+
+  /* 觸控裝置: 取消 hover 位移, 避免點擊後卡片卡在浮起狀態 */
+  @media (hover: none) {
+    .card:hover { transform: none; }
+    .pill:hover { transform: none; }
+  }
 </style>
 <script>
   /* 在繪製前先套用儲存的主題,避免畫面閃爍 (FOUC) */
